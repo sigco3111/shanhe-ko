@@ -4,7 +4,7 @@ import { ERAS, unitFor } from '../core/data.ts';
 import type { AgreementKind, BuildingId, Focus, ImprovementId, PolicyId, TechId, Yields } from '../core/data.ts';
 import { NO_POLITY } from '../core/game.ts';
 import type { BuildItem, RejectReason } from '../core/game.ts';
-import { dictionaries, getLanguage, t } from '../shared/i18n.ts';
+import { dictionaries, getLanguage, pickCityName, pickName, t } from '../shared/i18n.ts';
 import type { TranslationKey } from '../shared/i18n.ts';
 import type { MapData } from '../shared/mapData.ts';
 import type { ImportError } from './saves.ts';
@@ -66,13 +66,13 @@ export function polityName(map: MapData, polity: number): string {
   if (polity === NO_POLITY) return t('polity.tribes');
   const entry = map.polities[polity];
   if (entry === undefined) return '';
-  return getLanguage() === 'zh' ? entry.nameZh : entry.nameEn;
+  return pickName(getLanguage(), entry);
 }
 
 export function cityName(map: MapData, zone: number): string {
   const entry = map.zones[zone];
   if (entry === undefined) return '';
-  return getLanguage() === 'zh' ? entry.cityNameZh : entry.cityNameEn;
+  return pickCityName(getLanguage(), entry);
 }
 
 /**
@@ -134,7 +134,7 @@ export function regionName(region: Region): string {
 /** The name of a resource by its `MapResource.id`: the map's own name for it, or the game's for a strategic resource. */
 export function resourceName(map: MapData, id: string): string {
   const entry = map.resources.find((resource) => resource.id === id);
-  if (entry !== undefined) return getLanguage() === 'zh' ? entry.nameZh : entry.nameEn;
+  if (entry !== undefined) return pickName(getLanguage(), entry);
   // a strategic resource the map does not have still has a name in the tech tree
   const key = `resource.${id}`;
   return Object.hasOwn(dictionaries.zh, key) ? t(key as TranslationKey) : id;
@@ -144,7 +144,7 @@ export function resourceName(map: MapData, id: string): string {
 export function portName(map: MapData, port: number): string {
   const entry = map.offMapPorts[port];
   if (entry === undefined) return '';
-  return getLanguage() === 'zh' ? entry.nameZh : entry.nameEn;
+  return pickName(getLanguage(), entry);
 }
 
 export function policyName(policy: PolicyId): string {

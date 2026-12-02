@@ -18,6 +18,7 @@ import type {
   RenderScene,
   RenderUnit,
 } from '../render/scene.ts';
+import { pickCityName } from '../shared/i18n.ts';
 import type { Language } from '../shared/i18n.ts';
 import { NO_ZONE, OWNER_UNOWNED } from '../shared/mapData.ts';
 import type { MapData } from '../shared/mapData.ts';
@@ -350,7 +351,7 @@ export function sceneOf(state: GameState, language: Language, view: BoardView | 
       hex: zone.siteHex,
       polity: owner,
       population,
-      name: language === 'zh' ? zone.cityNameZh : zone.cityNameEn,
+      name: pickCityName(language, zone),
       ...look,
     });
   });

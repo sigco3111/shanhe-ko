@@ -66,6 +66,7 @@ function sheet(id: string, title: string, view: View, extra: (Node | null)[], bo
 const NODES = {
   zh: { width: 150, height: 70, gapX: 44, gapY: 8, top: 26 },
   en: { width: 182, height: 83, gapX: 28, gapY: 4, top: 26 },
+  ko: { width: 182, height: 83, gapX: 28, gapY: 4, top: 26 },
 } as const;
 
 function unlockText(view: View, unlock: TechUnlock): string {

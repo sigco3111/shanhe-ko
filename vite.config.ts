@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  base: '/shanhe-ko/',
   build: {
     target: 'es2023',
   },

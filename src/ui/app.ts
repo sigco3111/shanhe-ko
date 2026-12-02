@@ -12,7 +12,7 @@ import type { Action, GameEvent, GameState, Unit } from '../core/game.ts';
 import { buyCostOf, hexDistance, offerObstacle } from '../core/query.ts';
 import type { HexHighlight, Renderer, SelectionAids } from '../render/scene.ts';
 import { indexToOffset } from '../shared/hex.ts';
-import { getLanguage, setLanguage, t } from '../shared/i18n.ts';
+import { LANGUAGES, getLanguage, pickAltName, pickName, setLanguage, t } from '../shared/i18n.ts';
 import type { TranslationKey } from '../shared/i18n.ts';
 import type { MapData } from '../shared/mapData.ts';
 import { orderAids } from './aids.ts';
@@ -1779,7 +1779,8 @@ export function createApp(options: AppOptions): App {
   });
 
   const switchLanguage = (): void => {
-    changeSettings({ language: getLanguage() === 'zh' ? 'en' : 'zh' });
+    const next = LANGUAGES[(LANGUAGES.indexOf(getLanguage()) + 1) % LANGUAGES.length];
+    changeSettings({ language: next });
   };
 
   /** A row of buttons of which one is chosen. */
@@ -1906,7 +1907,6 @@ export function createApp(options: AppOptions): App {
       return;
     }
     const m = map();
-    const zh = getLanguage() === 'zh';
     const entries = nationEntries(m, state().majors);
     const regions = regionsOf(entries);
     if (startRegion !== 'all' && !regions.includes(startRegion)) startRegion = 'all';
@@ -1930,8 +1930,8 @@ export function createApp(options: AppOptions): App {
             chooseNation(entry.id);
           },
         },
-        el('span', { class: 'nation-name', text: (zh ? polity?.nameZh : polity?.nameEn) ?? '' }),
-        el('span', { class: 'nation-other', text: (zh ? polity?.nameEn : polity?.nameZh) ?? '' }),
+        el('span', { class: 'nation-name', text: polity === undefined ? '' : pickName(getLanguage(), polity) }),
+        el('span', { class: 'nation-other', text: polity === undefined ? '' : pickAltName(getLanguage(), polity) }),
         kit !== null && difficultyMark(kit),
       );
       node.style.setProperty('--nation', cssColor(polity?.color ?? 0x888888));
@@ -2023,12 +2023,12 @@ export function createApp(options: AppOptions): App {
     if (chosen !== undefined) {
       const polity = m.polities[chosen.polity];
       const kit = kitViewOf(m, chosen.polity);
-      const title = el('h2', { id: 'kit-name', text: (zh ? polity?.nameZh : polity?.nameEn) ?? '' });
+      const title = el('h2', { id: 'kit-name', text: polity === undefined ? '' : pickName(getLanguage(), polity) });
       title.style.setProperty('--nation', cssColor(polity?.color ?? 0x888888));
       card = el(
         'div',
         { class: 'panel cover-kit', id: 'kit-card', data: { nation: chosen.id, kit: Number(kit !== null) } },
-        el('header', {}, title, el('span', { class: 'nation-other', text: (zh ? polity?.nameEn : polity?.nameZh) ?? '' })),
+        el('header', {}, title, el('span', { class: 'nation-other', text: polity === undefined ? '' : pickAltName(getLanguage(), polity) })),
         (kit !== null || chosen.major) &&
           el(
             'div',
@@ -2159,7 +2159,7 @@ export function createApp(options: AppOptions): App {
     const focused = keyboardNav ? controlKey(document.activeElement) : null;
     // what has the focus when a layer opens gets it back when the layer closes
     if (heldLayer === null && focusLayer() !== null) opener = controlKey(document.activeElement);
-    document.documentElement.lang = getLanguage() === 'zh' ? 'zh-CN' : 'en';
+    document.documentElement.lang = { zh: 'zh-CN', en: 'en', ko: 'ko' }[getLanguage()];
     document.title = t('app.title');
     game.hidden = screen === 'start';
     root.dataset.screen = screen;

@@ -28,7 +28,7 @@ describe('the settings store', () => {
   it('starts from the defaults', () => {
     const store = createSettingsStore(memory());
     expect(store.current).toEqual(DEFAULT_SETTINGS);
-    expect(store.current).toEqual({ quality: 'auto', scale: 'auto', language: 'zh', animationSpeed: 1, volume: 0.6, muted: false });
+    expect(store.current).toEqual({ quality: 'auto', scale: 'auto', language: 'ko', animationSpeed: 1, volume: 0.6, muted: false });
   });
 
   it('offers the renderer’s quality tiers, auto first', () => {

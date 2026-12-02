@@ -17,7 +17,7 @@ import {
   WebGPURenderer,
 } from 'three/webgpu';
 import { hexToWorld, indexToOffset, worldToHex } from '../shared/hex.ts';
-import { getLanguage } from '../shared/i18n.ts';
+import { getLanguage, pickName } from '../shared/i18n.ts';
 import type { Language } from '../shared/i18n.ts';
 import { NO_ZONE } from '../shared/mapData.ts';
 import type { MapData } from '../shared/mapData.ts';
@@ -198,7 +198,7 @@ export async function createRenderer(
         if (polity === undefined) return [];
         return [
           {
-            name: language === 'zh' ? polity.nameZh : polity.nameEn,
+            name: pickName(language, polity),
             placement,
             y: surfaceHeightAt(surface, placement.x, placement.z),
             // a region nobody rules is named, but quietly

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { BUILDINGS, CITY_PROJECT_IDS, UNITS } from '../core/data.ts';
 import { createGame, endTurn } from '../core/game.ts';
 import { HOME_ZONE, LAND, SELF, labGame } from '../core/kitLab.ts';
@@ -6,6 +6,7 @@ import { apply, edit, put } from '../core/testUtil.ts';
 import { topologyOf } from '../core/topology.ts';
 import { createFixtureMap } from '../shared/fixtureMap.ts';
 import { Terrain } from '../shared/mapData.ts';
+import { setLanguage } from '../shared/i18n.ts';
 import { itemName } from './names.ts';
 import {
   check,
@@ -27,6 +28,8 @@ const map = createFixtureMap();
 const JIA = 0;
 const YI = 1;
 const capital = map.polities[JIA]!.capitalZone;
+
+beforeEach(() => setLanguage('zh'));
 
 describe('cityView for a nation with a kit', () => {
   it('lists the unique unit under the generic id and the unique building under its own', () => {

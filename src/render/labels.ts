@@ -122,7 +122,7 @@ const GAP = 4;
 
 const CITY_FONT = '600 15px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif';
 const MARKER_FONT = '700 13px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif';
-const NAME_FAMILY = '"Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif';
+const NAME_FAMILY = '"Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", "Noto Serif KR", "Source Han Serif K", "Nanum Myeongjo", "Apple SD Gothic Neo", Georgia, serif';
 
 interface Sprite {
   /** Size in atlas pixels. */

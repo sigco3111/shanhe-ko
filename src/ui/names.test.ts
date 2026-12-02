@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { UNIQUE_UNIT_IDS, UNITS, UNIT_IDS } from '../core/data.ts';
 import { labGame, SELF } from '../core/kitLab.ts';
 import { setLanguage } from '../shared/i18n.ts';
@@ -6,6 +6,7 @@ import { createFixtureMap } from '../shared/fixtureMap.ts';
 import { builtUnit, itemName, regionOf, unitKey, unitName } from './names.ts';
 
 describe('names', () => {
+  beforeEach(() => setLanguage('zh'));
   it('has a string for every unit type', () => {
     for (const id of UNIT_IDS) expect(unitKey(id), id).not.toBeNull();
     expect(unitKey('constructor')).toBeNull();

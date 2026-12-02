@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { BALANCE, CAPITAL_PERCENT } from '../core/data.ts';
 import { createGame } from '../core/game.ts';
 import type { GameState } from '../core/game.ts';
@@ -31,8 +31,11 @@ function army(count: number): GameState {
   });
 }
 
-afterEach(() => {
+beforeEach(() => {
   setLanguage('zh');
+});
+afterEach(() => {
+  setLanguage('ko');
 });
 
 describe('the supply on screen', () => {

@@ -83,6 +83,7 @@ export interface MapPolity {
   readonly kind: PolityKind;
   readonly nameZh: string;
   readonly nameEn: string;
+  readonly nameKo?: string;
   /** Map colour as `0xRRGGBB`. */
   readonly color: number;
   /**
@@ -104,6 +105,7 @@ export interface MapZone {
   readonly capital: boolean;
   readonly cityNameZh: string;
   readonly cityNameEn: string;
+  readonly cityNameKo?: string;
 }
 
 /** A kind of resource that `MapData.resource` can place on a hex. */
@@ -112,6 +114,7 @@ export interface MapResource {
   readonly id: string;
   readonly nameZh: string;
   readonly nameEn: string;
+  readonly nameKo?: string;
 }
 
 /** A trade port on the edge of the off-map land or sea. */
@@ -122,6 +125,7 @@ export interface MapOffMapPort {
   readonly kind: 'land' | 'sea';
   readonly nameZh: string;
   readonly nameEn: string;
+  readonly nameKo?: string;
 }
 
 /** A rectangle on the ground plane, in world coordinates (`x` east, `z` south). */
