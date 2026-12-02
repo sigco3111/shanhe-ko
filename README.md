@@ -15,6 +15,18 @@
 - **요구 사항**: WebGPU를 지원하는 데스크톱 브라우저(Chrome, Edge 권장). WebGPU가 없으면 WebGL로 자동 전환됩니다.
 - **언어**: 기본은 한국어이며, 메뉴의 언어 버튼으로 한국어 → 中文 → English 순환 전환됩니다. 선택은 브라우저에 저장됩니다.
 
+## 스크린샷
+
+배포본(https://sigco3111.github.io/shanhe-ko/)을 헤드리스 Chrome으로 직접 실행해 캡처한 화면입니다.
+
+| 표지: 국가 선택 | 국가 상세: 고려 |
+|---|---|
+| ![표지 화면](docs/screenshots/01-cover.png) | ![고려 선택 화면](docs/screenshots/02-nation-select.png) |
+
+| 게임 화면(고려, 상고 1턴) | 연구 화면 |
+|---|---|
+| ![게임 화면](docs/screenshots/03-game.png) | ![연구 화면](docs/screenshots/04-research.png) |
+
 ## 게임 소개
 
 - **한 판 약 2시간**: 상고 시대부터 현대까지 6개 시대, 150턴.
